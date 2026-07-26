@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="new.rivals - Indie Rock aus München.">
+  <title>new.rivals - Indie Rock aus München</title>
+  <style>
+    :root {
+      --white: #f2ede3;
+      --black: #171717;
+      --pink: #ff70ad;
+      --line: rgba(23, 23, 23, .2);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--black);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4vw;
+      background: rgba(242, 237, 227, .92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .wordmark {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -.05em;
+    }
+    .wordmark i { color: var(--pink); font-style: normal; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-family: "Courier New", monospace;
+      font-size: .65rem;
+      font-weight: bold;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    nav a:hover { color: var(--pink); }
+    nav .booking {
+      padding: 12px 16px;
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      padding-top: 72px;
+    }
+
+    .hero-brand {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 6vw 5vw 4vw;
+    }
+
+    .hero-brand::after {
+      content: "";
+      position: absolute;
+      right: -16vw;
+      bottom: -14vw;
+      width: 37vw;
+      height: 37vw;
+      background: var(--pink);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+
+    .logo {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 560px);
+      mix-blend-mode: multiply;
+    }
+
+    .hero-label {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-family: "Courier New", monospace;
+      font-size: .66rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero-image {
+      position: relative;
+      min-height: 620px;
+      background: var(--black);
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255,255,255,.12);
+      pointer-events: none;
+    }
+
+    .about {
+      padding: 11vw 7vw;
+    }
+
+    .index {
+      margin: 0 0 7vw;
+      font-family: "Courier New", monospace;
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 1250px;
+      margin: 0;
+      font-size: clamp(3.1rem, 7.4vw, 8.5rem);
+      line-height: .95;
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+    }
+    h1 span { color: var(--pink); }
+
+    .bio {
+      max-width: none;
+      margin: 7vw 0 0;
+      font-size: clamp(1.05rem, 1.6vw, 1.38rem);
+      line-height: 1.72;
+    }
+
+    .press {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 10vw;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    blockquote {
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin: 0;
+      padding: 30px;
+      background: var(--white);
+    }
+    blockquote p {
+      margin: 0;
+      font-size: 1.3rem;
+      line-height: 1.35;
+    }
+    blockquote cite {
+      color: var(--pink);
+      font-family: "Courier New", monospace;
+      font-size: .65rem;
+      font-style: normal;
+      font-weight: bold;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .links {
+      padding: 10vw 7vw;
+      background: var(--black);
+      color: var(--white);
+    }
+    .links h2 {
+      margin: 0 0 7vw;
+      max-width: 1000px;
+      font-size: clamp(3rem, 6.7vw, 7.4rem);
+      line-height: .95;
+      letter-spacing: -.07em;
+      text-transform: uppercase;
+    }
+    .links h2 span { color: var(--pink); }
+
+    .link-list {
+      border-top: 1px solid rgba(242, 237, 227, .3);
+    }
+    .link-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(242, 237, 227, .3);
+      font-family: "Courier New", monospace;
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .link-list a:hover { color: var(--pink); }
+    .link-list b {
+      color: var(--pink);
+      font-size: 1.2rem;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 34px 4vw;
+      background: var(--pink);
+      color: var(--black);
+      font-family: "Courier New", monospace;
+      font-size: .62rem;
+      font-weight: bold;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 820px) {
+      nav a:not(.booking) { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-brand { min-height: 58vh; padding: 12vw 7vw 8vw; }
+      .hero-brand::after { width: 70vw; height: 70vw; }
+      .hero-image { min-height: 62vh; }
+      .press { grid-template-columns: 1fr; }
+      blockquote { min-height: 210px; }
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 3.25rem; }
+      .about, .links { padding: 20vw 6vw; }
+      .bio { margin: 14vw 0 0; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="#top">new<i>.</i>rivals</a>
+    <nav aria-label="Navigation">
+      <a href="#about">Band</a>
+      <a href="#listen">Listen</a>
+      <a class="booking" href="mailto:booking@newrivals.de?subject=Booking%20new.rivals">Booking</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-brand">
+        <img class="logo" src="assets/new-rivals-logo.png" alt="new.rivals">
+        <p class="hero-label">Indie Rock · Munich</p>
+      </div>
+      <div class="hero-image">
+        <img src="assets/new-rivals-band.jpg" alt="new.rivals Bandfoto" width="2200" height="1467">
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <p class="index">01 / new.rivals</p>
+      <h1>Große Songs. Mitsing-Refrains. <span>Jede Menge Energie.</span></h1>
+      <p class="bio">
+        new.rivals sind eine feste Größe der Münchner Indie-Szene. Die vier
+        Münchner verbinden Indie Rock mit 80s-Pop und elektrisierender
+        Live-Energie - von schwitzigen Clubshows bis zum Open Air.
+        Gewinner des Münchner Förderpreises für Popmusik. Wer nicht tanzt,
+        ist selber schuld.
+      </p>
+
+      <div class="press">
+        <blockquote>
+          <p>„Stellt euch auf Tanzen ein.“</p>
+          <cite>M94.5</cite>
+        </blockquote>
+        <blockquote>
+          <p>„Sehr gut gemachter und britisch angehauchter Indie-Rock.“</p>
+          <cite>Süddeutsche Zeitung</cite>
+        </blockquote>
+        <blockquote>
+          <p>„Feinster Indie-Rock aus München.“</p>
+          <cite>Harman / Kardon</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="links" id="listen">
+      <p class="index">02 / Listen & Contact</p>
+      <h2>Turn it up. <span>Come see us live.</span></h2>
+      <div class="link-list">
+        <a href="https://open.spotify.com/intl-de/artist/0gEXuT19oPeBvMiB5HMkGD?si=p6jXFlRzQOedNfVjmoXs7g" target="_blank" rel="noopener">
+          <span>Spotify</span><b>↗</b>
+        </a>
+        <a href="https://www.instagram.com/newrivals_official" target="_blank" rel="noopener">
+          <span>Instagram</span><b>↗</b>
+        </a>
+        <a href="new.rivals_EPK.pdf" target="_blank">
+          <span>Electronic Press Kit</span><b>↓</b>
+        </a>
+        <a href="mailto:booking@newrivals.de?subject=Booking%20new.rivals">
+          <span>Booking & Anfragen</span><b>↗</b>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>new.rivals</span>
+    <a href="mailto:booking@newrivals.de">booking@newrivals.de</a>
+    <span>Munich · Germany</span>
+  </footer>
+</body>
+</html>
